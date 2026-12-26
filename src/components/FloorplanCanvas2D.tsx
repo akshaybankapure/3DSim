@@ -27,7 +27,6 @@ const FloorplanCanvas2D: React.FC = () => {
 
   // Drag state for moving elements
   const [isDraggingElement, setIsDraggingElement] = useState(false)
-  const [draggedElementId, setDraggedElementId] = useState<string | null>(null)
   const [dragOffset, setDragOffset] = useState<{ x: number; y: number } | null>(null)
   
   // Wall endpoint editing state
@@ -392,7 +391,6 @@ const FloorplanCanvas2D: React.FC = () => {
       let nearestWall: FloorplanElement | undefined = undefined;
       let minDist = 30;
       let bestT: number | undefined = undefined;
-      let bestPoint: Point | undefined = undefined;
       elementsList.forEach((el) => {
         if (el.type === 'wall' && el.start && el.end && typeof el.id === 'string') {
           const { positionOnWall, closestPoint } = projectPointToWall(coords, el);
@@ -401,7 +399,6 @@ const FloorplanCanvas2D: React.FC = () => {
             minDist = dist;
             nearestWall = el;
             bestT = positionOnWall;
-            bestPoint = closestPoint;
           }
         }
       });
@@ -805,7 +802,6 @@ const FloorplanCanvas2D: React.FC = () => {
       const threshold = Math.max(selectedElement.properties.width || 10, 10)
       if (isPointNearLine(coords, selectedElement.start, selectedElement.end, threshold)) {
         setIsDraggingElement(true)
-        setDraggedElementId(selectedElement.id)
         setDragOffset({ x: coords.x - selectedElement.start.x, y: coords.y - selectedElement.start.y })
       }
     } else if ((selectedElement.type === 'door' || selectedElement.type === 'window') && 
@@ -827,7 +823,6 @@ const FloorplanCanvas2D: React.FC = () => {
       
       if (dist <= threshold) {
         setIsDraggingElement(true)
-        setDraggedElementId(selectedElement.id)
         // For doors/windows, we don't need drag offset since we'll project to wall
         setDragOffset(null)
       }
@@ -883,7 +878,6 @@ const FloorplanCanvas2D: React.FC = () => {
   // Stop dragging
   const handleMouseUpDrag = useCallback(() => {
     setIsDraggingElement(false)
-    setDraggedElementId(null)
     setDragOffset(null)
     setIsDraggingEndpoint(false)
     setDraggedEndpoint(null)
