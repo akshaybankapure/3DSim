@@ -13,15 +13,6 @@ const PropertiesPanel: React.FC = () => {
     )
   }
 
-  const handlePropertyChange = (property: string, value: string | number) => {
-    updateElement(selectedElement.id, {
-      properties: {
-        ...selectedElement.properties,
-        [property]: value
-      }
-    })
-  }
-
   const handleDelete = () => {
     if (confirm('Are you sure you want to delete this element?')) {
       deleteElement(selectedElement.id)

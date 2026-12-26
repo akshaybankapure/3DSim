@@ -171,7 +171,7 @@ export const useFloorplanStore = create<FloorplanState>()(
         try {
           const parsed = JSON.parse(data)
           if (parsed.elements && Array.isArray(parsed.elements)) {
-            set((state) => ({
+            set(() => ({
               elements: parsed.elements,
               history: [parsed.elements],
               historyIndex: 0,
@@ -183,7 +183,7 @@ export const useFloorplanStore = create<FloorplanState>()(
         }
       },
       
-      clearFloorplan: () => set((state) => ({ 
+      clearFloorplan: () => set(() => ({ 
         elements: [], 
         selectedElement: null,
         isDrawing: false,

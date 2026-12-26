@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { WallGraph, WallEdge, WallNode } from './wall-graph';
+import { WallGraph, WallEdge } from './wall-graph';
 
 export class WallMeshBuilder {
   constructor(private graph: WallGraph) {}
@@ -45,7 +45,6 @@ export class WallMeshBuilder {
       // Calculate wall direction and perpendicular
       const dx = endPt.x - startPt.x;
       const dy = endPt.y - startPt.y;
-      const length = Math.hypot(dx, dy);
       const angle = Math.atan2(dy, dx);
       
       // Wall dimensions

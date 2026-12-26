@@ -7,7 +7,6 @@ const Toolbar: React.FC = () => {
   const { 
     activeTool, 
     setActiveTool, 
-    elements, 
     addElement, 
     clearFloorplan,
     undo,

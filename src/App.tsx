@@ -1,4 +1,3 @@
-import React from 'react'
 import { useFloorplanStore } from './store/floorplanStore'
 import Toolbar from './components/Toolbar'
 import FloorplanCanvas2D from './components/FloorplanCanvas2D'
